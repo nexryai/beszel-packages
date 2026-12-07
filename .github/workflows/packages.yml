@@ -44,6 +44,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # This repository uses the SHA-256 object format. actions/checkout runs
+      # "git init", so the global default must match before it checks out.
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:

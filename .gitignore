@@ -1,0 +1,9 @@
+# Local build output
+/dist/
+/upstream/
+/site/
+/public/
+
+# Temporary files
+*.swp
+*~

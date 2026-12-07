@@ -1,0 +1,260 @@
+name: Build package repositories
+
+# Packages and repository metadata are committed to the gh-pages branch.
+# One-time setup: Settings -> Pages -> Source: "Deploy from a branch",
+# Branch: gh-pages, Folder: / (root).
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/packages.yml"
+      - "packaging/**"
+      - "scripts/**"
+  schedule:
+    # Check for a new upstream release every day.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Upstream version without v (empty = latest release)"
+        required: false
+        type: string
+      release:
+        description: "Package release number (increment when packaging changes)"
+        required: false
+        default: "1"
+        type: string
+      force:
+        description: "Rebuild even if the packages already exist"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beszel-packages-gh-pages
+  cancel-in-progress: false
+
+env:
+  NFPM_VERSION: "2.49.0"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version and base URL
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_RELEASE: ${{ inputs.release }}
+          PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          release="${INPUT_RELEASE:-1}"
+          if ! printf '%s' "$release" | grep -Eq '^[0-9]+$'; then
+            echo "error: release must be numeric: $release" >&2
+            exit 1
+          fi
+
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version=$(curl -fsSL \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/henrygd/beszel/releases/latest |
+              jq -r '.tag_name')
+            version="${version#v}"
+          fi
+
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$'; then
+            echo "error: invalid upstream version: $version" >&2
+            exit 1
+          fi
+
+          if [ -n "${PAGES_BASE_URL:-}" ]; then
+            base_url="${PAGES_BASE_URL%/}"
+          else
+            owner="${GITHUB_REPOSITORY%%/*}"
+            repo="${GITHUB_REPOSITORY#*/}"
+            if [ "$repo" = "$owner.github.io" ]; then
+              base_url="https://$owner.github.io"
+            else
+              base_url="https://$owner.github.io/$repo"
+            fi
+          fi
+
+          {
+            echo "version=$version"
+            echo "release=$release"
+            echo "base_url=$base_url"
+          } >> "$GITHUB_OUTPUT"
+          echo "Publishing beszel-agent ${version}-${release} at ${base_url}"
+
+      - name: Prepare gh-pages worktree
+        run: |
+          set -euo pipefail
+          if git fetch origin gh-pages --depth=1 2>/dev/null; then
+            git worktree add -B gh-pages site origin/gh-pages
+          else
+            git worktree add --detach site
+            git -C site checkout --orphan gh-pages
+            git -C site rm -rf . >/dev/null 2>&1 || true
+          fi
+
+      - name: Check whether packages already exist
+        id: check
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          FORCE: ${{ inputs.force || github.event_name == 'push' }}
+        run: |
+          set -euo pipefail
+          if [ "$FORCE" = "true" ]; then
+            echo "Force requested; rebuilding."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          missing=false
+          for path in \
+            "site/apt/pool/main/b/beszel-agent/beszel-agent_${VERSION}-${RELEASE}_amd64.deb" \
+            "site/apt/pool/main/b/beszel-agent/beszel-agent_${VERSION}-${RELEASE}_arm64.deb" \
+            "site/apt/pool/main/b/beszel-agent/beszel-agent_${VERSION}-${RELEASE}_armhf.deb" \
+            "site/rpm/x86_64/beszel-agent-${VERSION}-${RELEASE}.x86_64.rpm" \
+            "site/rpm/aarch64/beszel-agent-${VERSION}-${RELEASE}.aarch64.rpm" \
+            "site/rpm/armhfp/beszel-agent-${VERSION}-${RELEASE}.armv7hl.rpm"; do
+            if [ ! -f "$path" ]; then
+              missing=true
+              echo "Missing: $path"
+            fi
+          done
+
+          if [ "$missing" = "false" ]; then
+            echo "beszel-agent ${VERSION}-${RELEASE} is already published; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout upstream source
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "v${{ steps.version.outputs.version }}" \
+            https://github.com/henrygd/beszel.git upstream
+          echo "SOURCE_DATE_EPOCH=$(git -C upstream log -1 --format=%ct)" >> "$GITHUB_ENV"
+
+      - name: Set up Go
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/go.mod
+          cache-dependency-path: upstream/go.sum
+
+      - name: Install packaging tools
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            apt-utils createrepo-c dpkg-dev gnupg rpm
+
+          nfpm_asset="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$nfpm_asset" \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/${nfpm_asset}"
+          curl -fsSL -o "$RUNNER_TEMP/nfpm_checksums.txt" \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/checksums.txt"
+          (
+            cd "$RUNNER_TEMP"
+            grep -E "[[:space:]]${nfpm_asset//./\\.}$" nfpm_checksums.txt |
+              sha256sum -c -
+          )
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$nfpm_asset" -C "$RUNNER_TEMP/bin" nfpm
+          "$RUNNER_TEMP/bin/nfpm" --version
+
+      - name: Import signing key (optional)
+        if: steps.check.outputs.skip != 'true'
+        id: signing
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GPG_PRIVATE_KEY:-}" ]; then
+            echo "No GPG_PRIVATE_KEY secret set; repository metadata will be unsigned."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          install -d -m 0700 "$HOME/.gnupg"
+          if [ -n "${GPG_PASSPHRASE:-}" ]; then
+            printf '%s\n' "$GPG_PRIVATE_KEY" |
+              gpg --batch --yes --pinentry-mode loopback \
+                --passphrase "$GPG_PASSPHRASE" --import
+          else
+            printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --yes --import
+          fi
+
+          key_id=$(gpg --list-secret-keys --with-colons |
+            awk -F: '/^fpr:/ { print $10; exit }')
+          if [ -z "$key_id" ]; then
+            echo "error: could not find a secret key after import" >&2
+            exit 1
+          fi
+          echo "key_id=$key_id" >> "$GITHUB_OUTPUT"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build packages
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          UPSTREAM_DIR: ${{ github.workspace }}/upstream
+          OUT_DIR: ${{ github.workspace }}/dist
+          NFPM_BIN: ${{ runner.temp }}/bin/nfpm
+          MAINTAINER: beszel-packages <beszel-packages@users.noreply.github.com>
+          GPG_KEY_ID: ${{ steps.signing.outputs.key_id }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: bash ./scripts/build-packages.sh
+
+      - name: Build repositories and landing page
+        if: steps.check.outputs.skip != 'true'
+        env:
+          SITE_DIR: ${{ github.workspace }}/site
+          DIST_DIR: ${{ github.workspace }}/dist
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          BASE_URL: ${{ steps.version.outputs.base_url }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          GPG_KEY_ID: ${{ steps.signing.outputs.key_id }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: bash ./scripts/build-repo.sh
+
+      - name: Commit and push to gh-pages
+        if: steps.check.outputs.skip != 'true'
+        working-directory: site
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No repository changes."
+            exit 0
+          fi
+          git commit -m "Publish beszel-agent ${VERSION}-${RELEASE}"
+          git push origin HEAD:gh-pages

@@ -1,0 +1,49 @@
+[Unit]
+Description=Beszel Agent Service
+Documentation=https://beszel.dev/guide/agent-installation
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=beszel
+Group=beszel
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=-/etc/beszel-agent/beszel-agent.env
+ExecStart=/usr/bin/beszel-agent
+Restart=on-failure
+RestartSec=5
+StateDirectory=beszel-agent
+StateDirectoryMode=0750
+
+# S.M.A.R.T. access for smartctl. SATA/ATA uses SG_IO (CAP_SYS_RAWIO) and
+# NVMe admin passthrough uses CAP_SYS_ADMIN. Ambient capabilities survive
+# exec, so the non-root agent can pass them on to smartctl.
+AmbientCapabilities=CAP_SYS_RAWIO CAP_SYS_ADMIN
+CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_ADMIN
+
+# Hardening. Device access is intentionally left enabled for disks, sensors
+# and GPU devices; ProtectSystem/ProtectHome keep the rest of the host read-only.
+KeyringMode=private
+LockPersonality=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=read-only
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+RemoveIPC=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @raw-io
+SystemCallErrorNumber=ENOSYS
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

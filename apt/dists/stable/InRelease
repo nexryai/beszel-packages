@@ -1,0 +1,55 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64 armhf
+Codename: stable
+Components: main
+Date: Mon, 07 Dec 2026 14:02:36 +0000
+Description: Beszel Agent packages
+Label: Beszel Agent
+Origin: beszel-packages
+Suite: stable
+MD5Sum:
+ b34fc0ca6c6ad957a9abad1c99280856              667 main/binary-amd64/Packages
+ 241c4c2cf5e21c1c3b5700b2e6b0c3b3              466 main/binary-amd64/Packages.gz
+ 7d69662fec76b74a585c69f2e023131f              666 main/binary-arm64/Packages
+ 108c614c0fe3f84df7d7910e2a0cdeb6              464 main/binary-arm64/Packages.gz
+ ee853acc59cbceb09e9481112fcbf6b2              667 main/binary-armhf/Packages
+ 9c1de057e75c6d21c62c3a021f86bbed              467 main/binary-armhf/Packages.gz
+SHA1:
+ f8c2dd8255869306f3d65c677f4022a83a2cf805              667 main/binary-amd64/Packages
+ fb5cacf1e181961b7a2cccc98cabfbc83a7a1be9              466 main/binary-amd64/Packages.gz
+ b7f6a7eed1727ba2d1e91e683425452142166432              666 main/binary-arm64/Packages
+ 197af6c85632b476ae2df7be4eaabc578552cf7a              464 main/binary-arm64/Packages.gz
+ bfa6c944a44f58f89856a51a6f8f5e63cfe7d3c6              667 main/binary-armhf/Packages
+ e6d512e949a7388c109c88ce6f0274f65892602c              467 main/binary-armhf/Packages.gz
+SHA256:
+ 7b5fffa0113323544e59b6505787e7eb9c3b6fbd6ef363c0592d0ab50dd993ed              667 main/binary-amd64/Packages
+ 2852639533c8cf6d0abb24b4f77c2c1c2f2328fa7f6ba7d2a0bb3aa5e3120eae              466 main/binary-amd64/Packages.gz
+ 2868bdb5402b9e17c5600f6bfa88d368643d84982fb6ec3bb125aec2d149095f              666 main/binary-arm64/Packages
+ 6ec4248c691237a1c4859256296c85820dc34ee2ac9c46f3adf307fde8568cf5              464 main/binary-arm64/Packages.gz
+ 9e6379f729a88b763b12aae489b44d6271dfe76f8387e6336c4c809826febbe9              667 main/binary-armhf/Packages
+ 83036a65a14180394cd842c0cb56cfeeb386830aa1e09a30d432abd2c56477dc              467 main/binary-armhf/Packages.gz
+SHA512:
+ c881972a7dcacb009adc144caff042ba11429e240f7355bcadcc1065623ecc1b350133984b7b99d4a10e2dfe34a5517317d359c1e266cc6cc1c8f6bc2d9f9137              667 main/binary-amd64/Packages
+ 92e9e30fda9f5e499099cdd3a22f8eca39e80496a4bd813a6f9489ceeb97e87820ef03ac671c6db5f495972a25e6d88e78d1ae09ee367cc0930b59085d950915              466 main/binary-amd64/Packages.gz
+ 15bab9c70618163d8e7d0a4c16ade30771ca58772867466399ba99d7790ee27061f6bf4d1a96714c71b492406ea5d8c5a8a02eb6a20aec36e3eb8d04d63e7c70              666 main/binary-arm64/Packages
+ faaafcc3c6e416c3bacdb6cc577f97d24b25ed24647c3d042471375ea0a44dda71063c49d8b365ea03914d50a3dc21805a72ee1fc591bb8bb5dd425dfa7bf085              464 main/binary-arm64/Packages.gz
+ d5e3fa3da9d34097cb3ccb4edf8b991b2750f0dd0813b9d5dc3157b7d954c655edeb6ee6ae1aed79111f41635645af4e9046b7082cea696d87eb7442537d6001              667 main/binary-armhf/Packages
+ 035314960e6e4df80450311299f90de38d75b5a2419d8a435cbec0672523e1b4fbad2305b0f72b451e3a44c73025e009c88b4e6d90095ce5d7f98ff8ffb91638              467 main/binary-armhf/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEB5XMEBwyIXOShSYDX+UDYJhIw4YFAmsWvHwACgkQX+UDYJhI
+w4an8A/7BfDi/hf7qTuWNTZKvioZ2Rr3EPVkL/gzaBD7QAn7hryZLCyTWOLsqEN5
+qJb6iUa0JFANii/IDbll9xcBJdbs7LhiIIDINu6TS4dauG2NSXkACqH6uWqujKFE
+z37a1Ub2dtV4zjtiTYXRqqhnt5FgFXIYY0UxlykztvbS8jEc/2EDikiYNsOKTqvW
+y8f5VOpyoJKb6nMUGRRjE/iQ3vVLMHgAvNKFCjpqgaAMzRMFMpCsgHxiLmSpCn0Q
+dKb6/4GV32f7pLssucqk/uZHPjLskWvzhWYB6vmEdkH+NriODyYdjwUQS2J0CM80
+yeW6d0uhcZ2+/ySZCFNdsOFMi/0ajYE4utVtPjdk6/wbzAKnj26BIcFmvjyv3FtR
+6YfzdCpkNHbVdiwZUervWF1NSA3M6Tpl2SkaiCdGCYI7V/CP71g0afm1VjNB2twm
+o8EnFUOmUIxJ/YL4dTp+wv1GHWXjq/eM9rjMEr6uo3C85AlLpZjvqAXZt4h36z7d
+G+llV5fZ7VzG4f42MTjPQpWSGxJzl79xXGlDszH1w96+NE4N+pWeyx75sMyw0T20
+OfM70F8FdtzRcQu2HtEW6h6fsyA4IUoNUrExuZYM/zVI6osmCqD3yBGjZQzLpzwx
+33WyqtGeTnjv+LhMw0V8vmG1eJeG55xIlfI9+K7ubI+CSz5TjOg=
+=VB1q
+-----END PGP SIGNATURE-----

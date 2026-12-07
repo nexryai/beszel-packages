@@ -1,0 +1,7 @@
+[beszel-agent]
+name=Beszel Agent
+baseurl=https://nexryai.github.io/beszel-packages/rpm/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://nexryai.github.io/beszel-packages/keys/beszel-agent.gpg

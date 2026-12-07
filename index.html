@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beszel Agent packages</title>
+<style>
+:root { color-scheme: light dark; --accent: #2563eb; --muted: #6b7280; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { margin-bottom: .25rem; }
+h2 { margin-top: 2.25rem; border-bottom: 1px solid #8884; padding-bottom: .3rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #8881; padding: 1rem; overflow-x: auto; border-radius: .4rem; }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<h1>Beszel Agent packages</h1>
+<p class="muted">apt / dnf repository hosted on GitHub Pages | upstream version <strong>0.21.2</strong> | package release <strong>1</strong></p>
+
+<p>Repository metadata is signed with GPG. .deb packages are verified using the checksums in the signed metadata.</p>
+
+<h2>Debian / Ubuntu (apt)</h2>
+<pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://nexryai.github.io/beszel-packages/keys/beszel-agent.gpg -o /etc/apt/keyrings/beszel-agent.gpg
+sudo curl -fsSL https://nexryai.github.io/beszel-packages/beszel-agent.list -o /etc/apt/sources.list.d/beszel-agent.list
+sudo apt update
+sudo apt install -y beszel-agent</code></pre>
+
+<h2>Fedora / RHEL / Rocky / AlmaLinux (dnf)</h2>
+<pre><code>sudo curl -fsSL https://nexryai.github.io/beszel-packages/beszel-agent.repo -o /etc/yum.repos.d/beszel-agent.repo
+sudo dnf install -y beszel-agent</code></pre>
+<p class="muted">Repository metadata and RPM packages are signed with GPG.</p>
+
+<h2>Configuration</h2>
+<p>Set <code>KEY</code> and <code>HUB_URL</code>, and <code>TOKEN</code> if needed, then start the service.</p>
+<pre><code>sudoedit /etc/beszel-agent/beszel-agent.env
+sudo systemctl enable --now beszel-agent
+sudo systemctl status beszel-agent</code></pre>
+
+<h2>S.M.A.R.T.</h2>
+<p><code>smartmontools</code> is a required dependency and <code>nvme-cli</code> is recommended. The service is granted <code>CAP_SYS_RAWIO</code> for SATA and <code>CAP_SYS_ADMIN</code> for NVMe, and the <code>beszel</code> user is added to the <code>disk</code> group.</p>
+<p>If NVMe S.M.A.R.T. data is missing, see the <a href="https://beszel.dev/guide/smart-data#binary-agent">upstream troubleshooting guide</a>.</p>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/nexryai/beszel-packages">GitHub repository</a></li>
+<li><a href="https://beszel.dev/guide/agent-installation">Beszel agent installation</a></li>
+<li><a href="https://beszel.dev/guide/environment-variables">Environment variables</a></li>
+<li><a href="https://beszel.dev/guide/smart-data">S.M.A.R.T. data</a></li>
+</ul>
+</body>
+</html>

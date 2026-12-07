@@ -1,0 +1,18 @@
+Package: beszel-agent
+Version: 0.21.2-1
+Architecture: amd64
+Maintainer: beszel-packages <beszel-packages@users.noreply.github.com>
+Installed-Size: 10347
+Depends: ca-certificates, smartmontools (>= 7.0)
+Recommends: nvme-cli
+Filename: pool/main/b/beszel-agent/beszel-agent_0.21.2-1_amd64.deb
+Size: 4466108
+MD5sum: bd2b5492c6ed86bba7aed79d38c2da7e
+SHA1: 031a63e4451e26c1aaf362f8df454ce46bd7e812
+SHA256: c3cb14de9883292542bc361363c9e2d7fc89ec8ce9d5c9d93a4c12c4eb8ef33f
+Section: net
+Priority: optional
+Homepage: https://beszel.dev
+Description: Agent for Beszel, a lightweight server monitoring platform.
+ Beszel includes Docker statistics, historical data, and alerting.
+

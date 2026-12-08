@@ -6,6 +6,8 @@ An unofficial apt / dnf repository for the [Beszel](https://beszel.dev) agent
 - Public page: <https://nexryai.github.io/beszel-packages/>
 - Upstream project: <https://github.com/henrygd/beszel>
 
+New upstream releases are checked hourly and published automatically.
+
 Supported distributions and architectures:
 
 | Package | Targets |

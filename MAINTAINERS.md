@@ -33,7 +33,7 @@ Packages and repository metadata are committed to the `gh-pages` branch. The
 Triggers:
 
 - Push to `main` when package-related files change
-- Daily schedule at 03:17 UTC
+- Hourly schedule at :17 UTC
 - Manual run (`workflow_dispatch`)
 
 Manual run inputs:
@@ -44,8 +44,8 @@ Manual run inputs:
 | `release` | Package revision. Increment when only packaging changes (for example `1` to `2`) |
 | `force` | Rebuild even if the same version is already published |
 
-Scheduled runs skip the build if packages for the same `version` + `release`
-already exist in `gh-pages`. Pushes to `main` and manual runs with `force`
+The hourly scheduled run skips the build if packages for the same `version` +
+`release` already exist in `gh-pages`. Pushes to `main` and manual runs with `force`
 enabled always rebuild.
 
 > GitHub Actions disables scheduled workflows after 60 days without repository

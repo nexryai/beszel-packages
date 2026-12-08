@@ -11,8 +11,9 @@ on:
       - "packaging/**"
       - "scripts/**"
   schedule:
-    # Check for a new upstream release every day.
-    - cron: "17 3 * * *"
+    # Check for a new upstream release every hour. The job skips the build
+    # when the resolved version is already published.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       version:

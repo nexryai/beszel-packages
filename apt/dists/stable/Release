@@ -1,12 +1,13 @@
 Architectures: amd64 arm64 armhf
 Codename: stable
 Components: main
-Date: Mon, 07 Dec 2026 14:02:36 +0000
+Date: Tue, 08 Dec 2026 08:14:03 +0000
 Description: Beszel Agent packages
 Label: Beszel Agent
 Origin: beszel-packages
 Suite: stable
 MD5Sum:
+ 43d5fe3c0c264c804f587a04e43cafc1             2952 Release
  b34fc0ca6c6ad957a9abad1c99280856              667 main/binary-amd64/Packages
  241c4c2cf5e21c1c3b5700b2e6b0c3b3              466 main/binary-amd64/Packages.gz
  7d69662fec76b74a585c69f2e023131f              666 main/binary-arm64/Packages
@@ -14,6 +15,7 @@ MD5Sum:
  ee853acc59cbceb09e9481112fcbf6b2              667 main/binary-armhf/Packages
  9c1de057e75c6d21c62c3a021f86bbed              467 main/binary-armhf/Packages.gz
 SHA1:
+ 1086cbbd6167c8f761bbbdb49be5b9ddcb4028b1             2952 Release
  f8c2dd8255869306f3d65c677f4022a83a2cf805              667 main/binary-amd64/Packages
  fb5cacf1e181961b7a2cccc98cabfbc83a7a1be9              466 main/binary-amd64/Packages.gz
  b7f6a7eed1727ba2d1e91e683425452142166432              666 main/binary-arm64/Packages
@@ -21,6 +23,7 @@ SHA1:
  bfa6c944a44f58f89856a51a6f8f5e63cfe7d3c6              667 main/binary-armhf/Packages
  e6d512e949a7388c109c88ce6f0274f65892602c              467 main/binary-armhf/Packages.gz
 SHA256:
+ 2c6d5bc79f8513c6b4188ff4802822628eca44becf14dd8b5f5547ebcc6eac05             2952 Release
  7b5fffa0113323544e59b6505787e7eb9c3b6fbd6ef363c0592d0ab50dd993ed              667 main/binary-amd64/Packages
  2852639533c8cf6d0abb24b4f77c2c1c2f2328fa7f6ba7d2a0bb3aa5e3120eae              466 main/binary-amd64/Packages.gz
  2868bdb5402b9e17c5600f6bfa88d368643d84982fb6ec3bb125aec2d149095f              666 main/binary-arm64/Packages
@@ -28,6 +31,7 @@ SHA256:
  9e6379f729a88b763b12aae489b44d6271dfe76f8387e6336c4c809826febbe9              667 main/binary-armhf/Packages
  83036a65a14180394cd842c0cb56cfeeb386830aa1e09a30d432abd2c56477dc              467 main/binary-armhf/Packages.gz
 SHA512:
+ 95aec6c0693fd557f030316d8c235e31ebf7ec87c3d32021563479e54f5fee4563df021c2ef8f5e62fbc437903b64c81c695e1c4998550b23f6bcfb66362b19d             2952 Release
  c881972a7dcacb009adc144caff042ba11429e240f7355bcadcc1065623ecc1b350133984b7b99d4a10e2dfe34a5517317d359c1e266cc6cc1c8f6bc2d9f9137              667 main/binary-amd64/Packages
  92e9e30fda9f5e499099cdd3a22f8eca39e80496a4bd813a6f9489ceeb97e87820ef03ac671c6db5f495972a25e6d88e78d1ae09ee367cc0930b59085d950915              466 main/binary-amd64/Packages.gz
  15bab9c70618163d8e7d0a4c16ade30771ca58772867466399ba99d7790ee27061f6bf4d1a96714c71b492406ea5d8c5a8a02eb6a20aec36e3eb8d04d63e7c70              666 main/binary-arm64/Packages
